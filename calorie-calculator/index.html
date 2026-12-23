@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор калорий</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Калькулятор калорий</h1>
+
+    <div class="columns">
+      <section aria-labelledby="norm-title">
+        <h2 id="norm-title">Моя норма</h2>
+        <form id="profile">
+          <fieldset class="segmented">
+            <legend>Пол</legend>
+            <label><input type="radio" name="sex" value="female" checked><span>Женский</span></label>
+            <label><input type="radio" name="sex" value="male"><span>Мужской</span></label>
+          </fieldset>
+          <div class="row three">
+            <label>Возраст, лет<input name="age" type="number" inputmode="numeric" min="18" max="100" step="1" required></label>
+            <label>Рост, см<input name="height" type="number" inputmode="decimal" min="120" max="230" step="any" required></label>
+            <label>Вес, кг<input name="weight" type="number" inputmode="decimal" min="30" max="300" step="any" required></label>
+          </div>
+          <label>Активность
+            <select name="activity">
+              <option value="1.2">Сидячий образ жизни</option>
+              <option value="1.375">Тренировки 1–3 раза в неделю</option>
+              <option value="1.55">Тренировки 3–5 раз в неделю</option>
+              <option value="1.725">Тренировки 6–7 раз в неделю</option>
+              <option value="1.9">Физическая работа и тренировки</option>
+            </select>
+          </label>
+          <label>Цель
+            <select name="goal">
+              <option value="lose">Снизить вес (−15%)</option>
+              <option value="keep" selected>Сохранить вес</option>
+              <option value="gain">Набрать вес (+10%)</option>
+            </select>
+          </label>
+          <button type="submit">Рассчитать норму</button>
+        </form>
+        <div id="norm" aria-live="polite"></div>
+      </section>
+
+      <section aria-labelledby="diary-title">
+        <div class="heading">
+          <h2 id="diary-title">Дневник</h2>
+          <input id="date" type="date" aria-label="Дата дневника" required>
+        </div>
+
+        <div class="summary">
+          <p class="total"><strong id="total">0</strong> <span id="of-norm">ккал</span></p>
+          <progress id="progress" max="100" value="0" aria-label="Доля дневной нормы" hidden></progress>
+          <p id="left"></p>
+          <dl id="macros" class="macros"></dl>
+        </div>
+
+        <form id="food">
+          <label>Продукт
+            <input name="name" list="products" maxlength="80" autocomplete="off" placeholder="Начните вводить: гречка" required>
+          </label>
+          <datalist id="products"></datalist>
+          <div class="row five">
+            <label>Порция, г<input name="grams" type="number" inputmode="decimal" min="1" max="5000" step="any" value="100" required></label>
+            <label>Ккал<input name="kcal" type="number" inputmode="decimal" min="0" max="900" step="any" required></label>
+            <label>Белки<input name="protein" type="number" inputmode="decimal" min="0" max="100" step="any"></label>
+            <label>Жиры<input name="fat" type="number" inputmode="decimal" min="0" max="100" step="any"></label>
+            <label>Углев.<input name="carbs" type="number" inputmode="decimal" min="0" max="100" step="any"></label>
+          </div>
+          <p class="hint">Калории, белки, жиры и углеводы указываются на 100 г. Для продуктов из списка они заполнятся сами, для своих введите значения с упаковки.</p>
+          <button type="submit">Добавить</button>
+        </form>
+
+        <ul id="entries"></ul>
+        <p id="empty" class="hint">За этот день пока ничего не записано.</p>
+      </section>
+    </div>
+
+    <footer>Расчёт ориентировочный, для взрослых. Он не подходит при беременности и грудном вскармливании и не заменяет консультацию врача.</footer>
+  </main>
+  <script src="products.js"></script>
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
