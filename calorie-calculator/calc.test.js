@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { calcNorm, sumEntries } = require('./calc.js');
+const { calcNorm, calcWater, sumEntries } = require('./calc.js');
 
 const man = { sex: 'male', age: 30, height: 180, weight: 80, activity: 1.55, goal: 'keep' };
 
@@ -21,6 +21,17 @@ test('норма не опускается ниже минимума', () => {
   const norm = calcNorm({ sex: 'female', age: 70, height: 150, weight: 45, activity: 1.2, goal: 'lose' });
   assert.equal(norm.kcal, 1200);
   assert.equal(norm.raisedToMin, true);
+});
+
+test('норма воды зависит от веса и активности', () => {
+  assert.equal(calcWater({ weight: 80, activity: 1.2 }), 2400);
+  assert.equal(calcWater({ weight: 80, activity: 1.55 }), 2800);
+  assert.equal(calcWater({ weight: 80, activity: 1.9 }), 3200);
+});
+
+test('норма воды остаётся в пределах 1,5–4 л', () => {
+  assert.equal(calcWater({ weight: 35, activity: 1.2 }), 1500);
+  assert.equal(calcWater({ weight: 250, activity: 1.9 }), 4000);
 });
 
 test('сумма учитывает размер порций', () => {

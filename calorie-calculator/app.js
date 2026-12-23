@@ -62,6 +62,17 @@ function renderNorm() {
     $('norm').append(el('p', 'Ваш вес уже ниже нормы для этого роста. Снижать его без консультации врача не стоит.', 'notice'));
   }
 
+  const water = calcWater(state.profile);
+  const waterLine = el('p', undefined, 'big water');
+  waterLine.append(
+    el('span', 'Вода в день'),
+    el('strong', `${(water / 1000).toLocaleString('ru-RU', { minimumFractionDigits: 1 })} л`),
+  );
+  $('norm').append(
+    waterLine,
+    el('p', `Это около ${Math.round(water / 250)} стаканов по 250 мл, считая все напитки. В жару нужно больше. При болезнях почек или сердца норму определяет врач.`, 'hint water-hint'),
+  );
+
   const facts = el('dl', undefined, 'facts');
   for (const [key, label] of MACROS) facts.append(fact(label, `${norm[key]} г`));
   facts.append(
