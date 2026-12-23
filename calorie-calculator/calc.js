@@ -21,6 +21,16 @@ function calcNorm({ sex, age, height, weight, activity, goal }) {
   };
 }
 
+// Норма воды в мл: 30 мл на кг веса плюс надбавка за активность (ключ — коэффициент из формы)
+const WATER_EXTRA = { 1.2: 0, 1.375: 200, 1.55: 400, 1.725: 600, 1.9: 800 };
+const WATER_MIN = 1500;
+const WATER_MAX = 4000;
+
+function calcWater({ weight, activity }) {
+  const ml = weight * 30 + WATER_EXTRA[activity];
+  return Math.round(Math.min(WATER_MAX, Math.max(WATER_MIN, ml)) / 100) * 100;
+}
+
 function portion(entry) {
   const k = entry.grams / 100;
   return { kcal: entry.kcal * k, protein: entry.protein * k, fat: entry.fat * k, carbs: entry.carbs * k };
@@ -35,4 +45,4 @@ function sumEntries(entries) {
   return total;
 }
 
-if (typeof module !== 'undefined') module.exports = { calcNorm, portion, sumEntries };
+if (typeof module !== 'undefined') module.exports = { calcNorm, calcWater, portion, sumEntries };

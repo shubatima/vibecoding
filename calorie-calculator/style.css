@@ -41,6 +41,8 @@ button:hover { filter: brightness(1.12); }
 #norm:not(:empty) { margin-top: 20px; padding-top: 14px; border-top: 5px solid var(--ink); }
 .big { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; }
 .big strong, .total strong { font-size: 2.6rem; line-height: 1.1; font-weight: 900; letter-spacing: -.03em; }
+.water { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.water-hint { margin: 4px 0 12px; }
 dl { margin: 0; }
 dt, dd { margin: 0; }
 .facts div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); }
