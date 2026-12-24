@@ -26,7 +26,14 @@ div{padding:24px}
 a{display:block;padding:12px;border-radius:10px;background:var(--acc);color:var(--on);font-weight:600;text-decoration:none;overflow-wrap:anywhere}
 a+a{margin-top:10px}
 a.alt{background:none;border:1px solid var(--line);color:var(--ink)}
-@media (prefers-reduced-motion:no-preference){body,main,a,#theme{transition:background-color .4s ease,color .4s ease,border-color .4s ease}}
+a:hover,#theme:hover{filter:brightness(1.08);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+a.alt:hover,#theme:hover{border-color:var(--acc)}
+@media (prefers-reduced-motion:no-preference){
+body,main{transition:background-color .4s ease,color .4s ease,border-color .4s ease}
+a,#theme{transition:background-color .4s ease,color .4s ease,border-color .35s ease,transform .35s ease,box-shadow .35s ease,filter .35s ease}
+a:hover,#theme:hover{transform:translateY(-2px)}
+a:active,#theme:active{transform:translateY(0)}
+}
 </style>
 </head>
 <body>
