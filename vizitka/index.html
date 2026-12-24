@@ -13,17 +13,22 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.className='light'}catch(e){}</script>
 <style>
+:root{--bg:#10121a;--card:#1a1d28;--ink:#eef0f6;--line:#2e3344;--acc:#8d9aff;--on:#10121a;color-scheme:dark}
+:root.light{--bg:#f4f5f8;--card:#fff;--ink:#171a24;--line:#dde0e8;--acc:#3b4bd8;--on:#fff;color-scheme:light}
+#theme{position:fixed;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#10121a;color:#eef0f6;font:17px/1.5 system-ui,sans-serif}
-main{width:100%;max-width:420px;background:#1a1d28;border:1px solid #2e3344;border-radius:18px;overflow:hidden;text-align:center}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:center}
 img{display:block;width:100%;height:auto}
 div{padding:24px}
-a{display:block;padding:12px;border-radius:10px;background:#8d9aff;color:#10121a;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
-a+a{margin-top:10px;background:none;border:1px solid #2e3344;color:#eef0f6}
+a{display:block;padding:12px;border-radius:10px;background:var(--acc);color:var(--on);font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+a+a{margin-top:10px;background:none;border:1px solid var(--line);color:var(--ink)}
 </style>
 </head>
 <body>
+<button id="theme" type="button"></button>
 <main>
 <img src="preview.png" width="1200" height="630" alt="Tymofey, учусь вайбкодингу">
 <div>
@@ -31,5 +36,11 @@ a+a{margin-top:10px;background:none;border:1px solid #2e3344;color:#eef0f6}
 <a href="https://github.com/shubatima">GitHub: shubatima</a>
 </div>
 </main>
+<script>
+const root=document.documentElement,btn=document.getElementById('theme');
+function paint(){const l=root.classList.contains('light');btn.textContent=l?'🌙':'☀️';btn.setAttribute('aria-label',l?'Включить тёмную тему':'Включить светлую тему')}
+btn.onclick=()=>{const l=root.classList.toggle('light');try{localStorage.setItem('theme',l?'light':'dark')}catch(e){}paint()};
+paint();
+</script>
 </body>
 </html>
